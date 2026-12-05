@@ -1,12 +1,24 @@
-import { Metadata } from "next";
-import { businessConfig } from "@/lib/config";
+"use client";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "Connected to Sri Lanka's coconut-growing communities. Our business focuses on collecting and supplying coconut-based raw materials.",
-};
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export default function AboutPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business, whyChooseUs, processSteps } = config;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}?text=${encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.")}`;
+
   return (
     <>
       {/* Hero Section */}
@@ -317,7 +329,7 @@ export default function AboutPage() {
                 Contact Us
               </a>
               <a
-                href={`https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.")}`}
+                href={`https://wa.me/${business.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp btn-lg focus-visible"

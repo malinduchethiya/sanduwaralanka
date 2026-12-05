@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { businessConfig, products } from "@/lib/config";
-
-const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
-const defaultWhatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 type FormData = {
   fullName: string;
@@ -21,6 +18,9 @@ type FormData = {
 type FormErrors = Partial<Record<keyof FormData, string>>;
 
 export default function ContactForm() {
+  const { config, isLoading } = useSiteConfig();
+  const { products } = config;
+
   const [formData, setFormData] = useState<FormData>({
     fullName: "",
     businessName: "",
@@ -36,6 +36,29 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitStatus, setSubmitStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [submitMessage, setSubmitMessage] = useState("");
+
+  if (isLoading) {
+    return (
+      <div className="animate-pulse space-y-6">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="h-10 bg-slate-200 rounded"></div>
+          <div className="h-10 bg-slate-200 rounded"></div>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="h-10 bg-slate-200 rounded"></div>
+          <div className="h-10 bg-slate-200 rounded"></div>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="h-10 bg-slate-200 rounded"></div>
+          <div className="h-10 bg-slate-200 rounded"></div>
+        </div>
+        <div className="h-10 bg-slate-200 rounded"></div>
+        <div className="h-24 bg-slate-200 rounded"></div>
+        <div className="h-12 bg-slate-200 rounded"></div>
+        <div className="h-12 bg-slate-200 rounded"></div>
+      </div>
+    );
+  }
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -85,6 +108,7 @@ export default function ContactForm() {
     setSubmitMessage("");
 
     try {
+      const whatsappUrl = `https://wa.me/94771234567`;
       const whatsappMessage = encodeURIComponent(
         `New Inquiry from ${formData.fullName} (${formData.businessName || "No business name provided"})\n\n` +
         `Email: ${formData.email}\n` +
@@ -335,8 +359,8 @@ export default function ContactForm() {
             aria-invalid={errors.consent ? "true" : "false"}
             disabled={submitStatus === "submitting"}
           />
-          <label htmlFor="consent" className="text-sm text-muted">
-            I agree to submit my inquiry details to Sanduwara Lanka for the purpose of receiving a quotation and supply information. Your data will not be shared with third parties. <a href="/privacy" className="text-coconut-green hover:underline">View Privacy Policy</a>.
+          <label htmlFor="consent" className="text-sm text-slate">
+            I agree to submit my inquiry details to Sanduwara Lanka for the purpose of receiving a quotation and supply information. Your data will not be shared with third parties. <a href="/privacy" className="text-green hover:underline">View Privacy Policy</a>.
           </label>
         </div>
         {errors.consent && (
@@ -362,6 +386,12 @@ export default function ContactForm() {
           "Send Inquiry"
         )}
       </button>
+
+      {submitMessage && (
+        <p className={`text-sm ${submitStatus === "success" ? "text-green-600" : submitStatus === "error" ? "text-red-600" : "text-slate"}`} role="alert">
+          {submitMessage}
+        </p>
+      )}
     </form>
   );
 }

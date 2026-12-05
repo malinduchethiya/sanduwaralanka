@@ -1,15 +1,25 @@
-import { Metadata } from "next";
-import { businessConfig, processSteps } from "@/lib/config";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Our Process",
-  description: "Simple sourcing. Direct communication. Learn how to purchase coconut coir materials from Sanduwara Lanka.",
-};
-
-const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
-const whatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export default function ProcessPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business, processSteps } = config;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}`;
+  const whatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
+
   return (
     <>
       {/* Hero Section */}
@@ -125,7 +135,7 @@ export default function ProcessPage() {
                     <span className="text-2xl font-bold text-chocolate">2</span>
                   </div>
                   <div>
-                    <h3 className="text-xl md:text-2xl text-cocoa mb-3">We Confirm Availability & Specifications</h3>
+                    <h3 className="text-xl md:text-2xl text-cocoa mb-3">We Confirm Availability &amp; Specifications</h3>
                     <p className="text-muted leading-relaxed">
                       Our team reviews your request against current stock and upcoming collection schedules.
                       We'll confirm what grades are available, provide product specifications for those grades,
@@ -183,7 +193,7 @@ export default function ProcessPage() {
                     <span className="text-2xl font-bold text-chocolate">5</span>
                   </div>
                   <div>
-                    <h3 className="text-xl md:text-2xl text-cocoa mb-3">Preparation & Delivery</h3>
+                    <h3 className="text-xl md:text-2xl text-cocoa mb-3">Preparation &amp; Delivery</h3>
                     <p className="text-muted leading-relaxed">
                       We prepare your order according to the agreed specifications — sorting, grading, packing,
                       and loading. We coordinate logistics for delivery to your specified location and keep you

@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { navItems, businessConfig } from "@/lib/config";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export default function Header() {
+  const { config, isLoading } = useSiteConfig();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -16,12 +17,36 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
+  if (isLoading) {
+    return (
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-divider" role="banner">
+        <nav className="container mx-auto px-6" aria-label="Main navigation">
+          <div className="flex items-center justify-between h-16 md:h-20">
+            <div className="flex items-center gap-2 text-navy font-display font-bold text-xl md:text-2xl">
+              <span className="text-green font-extrabold">Sanduwara</span>
+              <span className="text-navy">Lanka</span>
+            </div>
+            <div className="animate-pulse flex items-center gap-8">
+              <div className="h-4 w-24 bg-slate-200 rounded"></div>
+              <div className="h-4 w-24 bg-slate-200 rounded"></div>
+              <div className="h-4 w-24 bg-slate-200 rounded"></div>
+              <div className="h-10 w-32 bg-green-100 rounded-full"></div>
+            </div>
+          </div>
+        </nav>
+      </header>
+    );
+  }
+
+  const { business, navigation } = config;
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}`;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-sm border-b border-divider" : "bg-white"
+        isScrolled
+          ? "bg-white/95 backdrop-blur-sm border-b border-divider shadow-sm"
+          : "bg-white"
       }`}
       role="banner"
     >
@@ -30,21 +55,21 @@ export default function Header() {
           {/* Logo / Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-2 text-chocolate font-display font-bold text-xl md:text-2xl focus-visible"
-            aria-label={`${businessConfig.name} - Home`}
+            className="flex items-center gap-2 text-navy font-display font-bold text-xl md:text-2xl focus-visible"
+            ariaLabel={`${business.name} - Home`}
           >
-            <span className="text-coconut-green font-extrabold">Sanduwara</span>
-            <span className="text-cocoa">Lanka</span>
+            <span className="text-green font-extrabold">Sanduwara</span>
+            <span className="text-navy">Lanka</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <ul className="flex items-center gap-6" role="menubar">
-              {navItems.map((item) => (
+            <ul className="flex items-center gap-8" role="menubar">
+              {navigation.map((item) => (
                 <li key={item.href} role="none">
                   <Link
                     href={item.href}
-                    className="text-sm font-medium text-cocoa hover:text-coconut-green transition-colors focus-visible px-2 py-1 rounded"
+                    className="text-sm font-medium text-navy hover:text-green transition-colors focus-visible px-2 py-1 rounded"
                     role="menuitem"
                   >
                     {item.label}
@@ -68,7 +93,7 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-cocoa hover:text-coconut-green focus-visible"
+            className="md:hidden p-2 text-navy hover:text-green focus-visible"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -90,11 +115,11 @@ export default function Header() {
         {isMobileMenuOpen && (
           <div id="mobile-menu" className="md:hidden py-6 border-t border-divider animate-fade-in-up">
             <ul className="flex flex-col gap-4" role="menu">
-              {navItems.map((item) => (
+              {navigation.map((item) => (
                 <li key={item.href} role="none">
                   <Link
                     href={item.href}
-                    className="block text-lg font-medium text-cocoa hover:text-coconut-green transition-colors py-2 focus-visible"
+                    className="block text-lg font-medium text-navy hover:text-green transition-colors py-2 focus-visible"
                     role="menuitem"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

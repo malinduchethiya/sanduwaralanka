@@ -1,16 +1,26 @@
-import { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
-import { businessConfig, products } from "@/lib/config";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
-export const metadata: Metadata = {
-  title: "Our Products",
-  description: "Explore our available coconut-based raw materials and contact us for product specifications and bulk supply inquiries.",
-};
-
-const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
 const whatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
 
 export default function ProductsPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business, products } = config;
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}?text=${whatsappMessage}`;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-green border-t-transparent mx-auto mb-4"></div>
+          <p className="text-slate">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Hero Section */}
@@ -19,16 +29,16 @@ export default function ProductsPage() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             <div className="lg:col-span-7 fade-in-up">
               <span className="eyebrow">PRODUCT CATALOG</span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.1] mb-6 text-balance">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-navy leading-[1.1] mb-6 text-balance">
                 Natural coconut materials<br />for your business.
               </h1>
-              <p className="text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
+              <p className="text-lg md:text-xl text-slate leading-relaxed max-w-2xl">
                 Explore our available coconut-based raw materials and contact us for product specifications and bulk supply inquiries.
               </p>
             </div>
             <div className="lg:col-span-5 relative fade-in-up-delay-1">
-              <div className="aspect-square md:aspect-[4/3] relative overflow-hidden rounded-xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-square md:aspect-[4/3] relative overflow-hidden organic-mask">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/products-hero.svg"
                   alt="Assortment of coconut husks, coir fibre, and husk chips in a natural setting"
@@ -47,7 +57,7 @@ export default function ProductsPage() {
           {/* Editorial intro */}
           <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <h2 id="products-list-heading" className="sr-only">Our Products</h2>
-            <p className="text-lg md:text-xl text-muted leading-relaxed">
+            <p className="text-lg md:text-xl text-slate leading-relaxed">
               Each material is sourced directly from Sri Lankan coconut-growing regions.
               Click on any product to view detailed specifications and request pricing.
             </p>
@@ -62,17 +72,17 @@ export default function ProductsPage() {
               >
                 {/* Product Image - Full width on mobile, alternating sides on desktop */}
                 <div
-                  className={`relative aspect-[4/3] md:aspect-[3/2] overflow-hidden rounded-xl ${index % 2 === 0 ? 'md:col-span-7' : 'md:col-span-7 md:col-start-6'}`}
+                  className={`relative aspect-4-3 md:aspect-[3/2] overflow-hidden organic-mask ${index % 2 === 0 ? 'md:col-span-7' : 'md:col-span-7 md:col-start-6'}`}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                   <img
-                    src={product.image}
+                    src={product.image || "/images/coconut-husks.svg"}
                     alt={`${product.name} - ${product.shortDescription}`}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     loading="lazy"
                   />
                   {/* Category badge */}
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded text-xs font-medium text-chocolate border border-divider">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded text-xs font-medium text-navy border border-divider">
                     {product.category}
                   </div>
                 </div>
@@ -81,17 +91,17 @@ export default function ProductsPage() {
                 <div
                   className={`md:col-span-5 flex flex-col justify-center ${index % 2 === 0 ? 'md:col-start-8' : 'md:col-start-1'}`}
                 >
-                  <h2 className="text-3xl md:text-4xl text-cocoa mb-4">{product.name}</h2>
-                  <p className="text-muted mb-6 text-lg leading-relaxed">{product.description}</p>
+                  <h2 className="text-3xl md:text-4xl text-navy mb-4">{product.name}</h2>
+                  <p className="text-slate mb-6 text-lg leading-relaxed">{product.description}</p>
 
                   {/* Specifications */}
                   {product.specifications && product.specifications.length > 0 && (
                     <div className="mb-6">
-                      <h3 className="text-sm font-semibold text-cocoa uppercase tracking-wider mb-3">Specifications</h3>
-                      <ul className="space-y-2 text-muted" role="list">
+                      <h3 className="text-sm font-semibold text-navy uppercase tracking-wider mb-3">Specifications</h3>
+                      <ul className="space-y-2 text-slate" role="list">
                         {product.specifications.map((spec, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <svg className="w-4 h-4 mt-0.5 text-coconut-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg className="w-4 h-4 mt-0.5 text-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                             <span>{spec}</span>
@@ -104,10 +114,10 @@ export default function ProductsPage() {
                   {/* Applications */}
                   {product.applications && product.applications.length > 0 && (
                     <div className="mb-6">
-                      <h3 className="text-sm font-semibold text-cocoa uppercase tracking-wider mb-3">Typical Applications</h3>
+                      <h3 className="text-sm font-semibold text-navy uppercase tracking-wider mb-3">Typical Applications</h3>
                       <div className="flex flex-wrap gap-2">
                         {product.applications.map((app, i) => (
-                          <span key={i} className="px-3 py-1 text-sm bg-sky-50 text-coconut-green border border-sky-100 rounded">
+                          <span key={i} className="px-3 py-1 text-sm bg-sky text-green border border-sky/50 rounded">
                             {app}
                           </span>
                         ))}
@@ -116,15 +126,15 @@ export default function ProductsPage() {
                   )}
 
                   {/* Additional Info */}
-                  <div className="space-y-3 mb-6 text-sm text-muted border-t border-divider pt-6">
+                  <div className="space-y-3 mb-6 text-sm text-slate border-t border-divider pt-6">
                     {product.packaging && (
-                      <p><span className="font-medium text-cocoa">Packaging:</span> {product.packaging}</p>
+                      <p><span className="font-medium text-navy">Packaging:</span> {product.packaging}</p>
                     )}
                     {product.minimumOrder && (
-                      <p><span className="font-medium text-cocoa">Minimum Order:</span> {product.minimumOrder}</p>
+                      <p><span className="font-medium text-navy">Minimum Order:</span> {product.minimumOrder}</p>
                     )}
                     {product.supplyInfo && (
-                      <p><span className="font-medium text-cocoa">Supply Info:</span> {product.supplyInfo}</p>
+                      <p><span className="font-medium text-navy">Supply Info:</span> {product.supplyInfo}</p>
                     )}
                   </div>
 
@@ -137,7 +147,7 @@ export default function ProductsPage() {
                       View Details
                     </Link>
                     <a
-                      href={`${whatsappUrl}?text=${encodeURIComponent(`Hello, I am interested in ${product.name}. I would like to inquire about availability, pricing, and supply quantities.`)}`}
+                      href={`https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}?text=${encodeURIComponent(`Hello, I am interested in ${product.name}. I would like to inquire about availability, pricing, and supply quantities.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-whatsapp btn-lg focus-visible"
@@ -160,14 +170,14 @@ export default function ProductsPage() {
 
           {/* Bottom CTA */}
           <div className="text-center mt-16 fade-in-up">
-            <div className="inline-flex items-center gap-2 px-6 py-4 bg-sky-50 border border-sky-100 rounded-xl mb-6">
-              <svg className="w-6 h-6 text-coconut-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <div className="inline-flex items-center gap-2 px-6 py-4 bg-sky border border-sky/50 rounded-xl mb-6">
+              <svg className="w-6 h-6 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h4m4 0h4m-8-4v4m0-12v4m0 12v4" />
               </svg>
-              <span className="text-cocoa font-medium">Need a custom specification or have specific requirements?</span>
+              <span className="text-navy font-medium">Need a custom specification or have specific requirements?</span>
             </div>
             <a
-              href={`${whatsappUrl}?text=${whatsappMessage}`}
+              href={`https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}?text=${encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp btn-lg focus-visible"

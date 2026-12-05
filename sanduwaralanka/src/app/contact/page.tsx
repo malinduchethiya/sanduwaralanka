@@ -1,16 +1,26 @@
-import { Metadata } from "next";
-import { businessConfig, products } from "@/lib/config";
+"use client";
+
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Let's discuss your coconut coir requirements. Contact Sanduwara Lanka directly for availability, pricing, and supply arrangements.",
-};
-
-const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
-const defaultWhatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
-
 export default function ContactPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business, products } = config;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}`;
+  const defaultWhatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
+
   return (
     <>
       {/* Hero Section */}
@@ -60,10 +70,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-lg font-semibold text-cocoa mb-1">Phone</h3>
                     <a
-                      href={`tel:${businessConfig.phone.replace(/[^0-9+]/g, "")}`}
+                      href={`tel:${business.phone.replace(/[^0-9+]/g, "")}`}
                       className="text-muted hover:text-coconut-green transition-colors focus-visible block"
                     >
-                      {businessConfig.phone}
+                      {business.phone}
                     </a>
                     <p className="text-sm text-muted mt-1">Available during business hours</p>
                   </div>
@@ -103,10 +113,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-lg font-semibold text-cocoa mb-1">Email</h3>
                     <a
-                      href={`mailto:${businessConfig.email}`}
+                      href={`mailto:${business.email}`}
                       className="text-muted hover:text-coconut-green transition-colors focus-visible block"
                     >
-                      {businessConfig.email}
+                      {business.email}
                     </a>
                     <p className="text-sm text-muted mt-1">For detailed inquiries and documentation</p>
                   </div>
@@ -123,9 +133,9 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-lg font-semibold text-cocoa mb-1">Location</h3>
                     <address className="text-muted not-italic leading-relaxed">
-                      {businessConfig.address}
+                      {business.address}
                     </address>
-                    <p className="text-sm text-muted mt-2">{businessConfig.operatingHours}</p>
+                    <p className="text-sm text-muted mt-2">{business.operatingHours}</p>
                   </div>
                 </div>
               </div>

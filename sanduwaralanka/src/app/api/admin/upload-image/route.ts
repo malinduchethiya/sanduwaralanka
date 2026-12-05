@@ -1,37 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminStorage } from "@/lib/firebase";
 
 export async function POST(request: NextRequest) {
   try {
-    console.log("POST /api/admin/upload-image - Starting upload");
-    const storage = getAdminStorage();
-    if (!storage) {
-      console.error("Firebase Admin Storage not initialized - check credentials and FIREBASE_STORAGE_BUCKET");
-      return NextResponse.json(
-        { error: "Firebase Storage not configured. Check FIREBASE_STORAGE_BUCKET in .env.local" },
-        { status: 503 }
-      );
-    }
-
-    console.log("Firebase Storage initialized, bucket:", storage.bucket().name);
+    console.log("POST /api/admin/upload-image - Converting to base64");
 
     const formData = await request.formData();
     const file = formData.get("file") as File;
-    const path = formData.get("path") as string; // e.g., "hero", "products/coconut-husks", "about/hero"
-
-    console.log("File received:", file?.name, file?.type, file?.size);
-    console.log("Upload path:", path);
 
     if (!file) {
       return NextResponse.json(
         { error: "No file provided" },
-        { status: 400 }
-      );
-    }
-
-    if (!path) {
-      return NextResponse.json(
-        { error: "No path provided" },
         { status: 400 }
       );
     }
@@ -45,95 +23,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate file size (max 5MB)
+    // Validate file size (max 5MB for base64 storage)
     const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
       return NextResponse.json(
-        { error: "File too large. Max size: 5MB" },
+        { error: "File too large. Max size: 5MB for base64 storage" },
         { status: 400 }
       );
     }
 
-    // Generate unique filename
-    const timestamp = Date.now();
-    const extension = file.name.split(".").pop() || "jpg";
-    const filename = `${timestamp}.${extension}`;
-    const fullPath = `site-images/${path}/${filename}`;
-
-    console.log("Uploading to:", fullPath);
-
-    // Upload to Firebase Storage
-    const bucket = storage.bucket();
-    const fileRef = bucket.file(fullPath);
-
+    // Convert to base64
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+    const base64 = buffer.toString("base64");
+    const dataUrl = `data:${file.type};base64,${base64}`;
 
-    await fileRef.save(buffer, {
-      metadata: {
-        contentType: file.type,
-        cacheControl: "public, max-age=31536000",
-      },
-    });
-
-    console.log("File saved to bucket, making public...");
-
-    // Make file publicly accessible
-    await fileRef.makePublic();
-
-    // Get public URL
-    const publicUrl = `https://storage.googleapis.com/${bucket.name}/${fullPath}`;
-
-    console.log("Upload successful:", publicUrl);
+    console.log("Image converted to base64, size:", Math.round(base64.length / 1024), "KB");
 
     return NextResponse.json({
       success: true,
-      url: publicUrl,
-      path: fullPath,
+      url: dataUrl,  // This is the base64 data URL
+      mimeType: file.type,
+      size: base64.length,
     });
   } catch (error) {
-    console.error("Upload failed:", error);
+    console.error("Base64 conversion failed:", error);
     return NextResponse.json(
-      { error: `Failed to upload image: ${error instanceof Error ? error.message : "Unknown error"}` },
-      { status: 500 }
-    );
-  }
-}
-
-export async function DELETE(request: NextRequest) {
-  try {
-    console.log("DELETE /api/admin/upload-image - Deleting file");
-    const storage = getAdminStorage();
-    if (!storage) {
-      console.error("Firebase Admin Storage not initialized");
-      return NextResponse.json(
-        { error: "Firebase Storage not configured" },
-        { status: 503 }
-      );
-    }
-
-    const { searchParams } = new URL(request.url);
-    const path = searchParams.get("path");
-
-    if (!path) {
-      return NextResponse.json(
-        { error: "No path provided" },
-        { status: 400 }
-      );
-    }
-
-    console.log("Deleting:", path);
-
-    const bucket = storage.bucket();
-    const fileRef = bucket.file(path);
-    await fileRef.delete();
-
-    console.log("Delete successful");
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Delete failed:", error);
-    return NextResponse.json(
-      { error: `Failed to delete image: ${error instanceof Error ? error.message : "Unknown error"}` },
+      { error: `Failed to process image: ${error instanceof Error ? error.message : "Unknown error"}` },
       { status: 500 }
     );
   }

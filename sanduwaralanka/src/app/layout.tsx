@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-manrope",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Sanduwara Lanka | Sri Lankan Coconut Coir Supplier",
+    default: "Sanduwara Lanka | Sri Lankan Coconut Raw Materials Supplier",
     template: "%s | Sanduwara Lanka",
   },
-  description: "Quality coconut husks and natural coconut coir, sourced in Sri Lanka and supplied to businesses looking for dependable agricultural materials.",
-  keywords: ["coconut husks", "coconut coir", "coconut fibre", "coconut husk chips", "Sri Lanka", "coir supplier", "agricultural materials"],
+  description: "Quality coconut husks, coconut coir fibre, and coconut husk chips sourced from Sri Lanka's coconut-growing regions. Reliable agricultural raw materials supplier for businesses worldwide.",
+  keywords: ["coconut husks", "coconut coir", "coconut fibre", "coconut husk chips", "Sri Lanka", "coir supplier", "agricultural materials", "raw materials", "husk supplier"],
   authors: [{ name: "Sanduwara Lanka" }],
   creator: "Sanduwara Lanka",
   publisher: "Sanduwara Lanka",
@@ -26,21 +27,21 @@ export const metadata: Metadata = {
     locale: "en_LK",
     url: "https://sanduwaralanka.com",
     siteName: "Sanduwara Lanka",
-    title: "Sanduwara Lanka | Sri Lankan Coconut Coir Supplier",
-    description: "Quality coconut husks and natural coconut coir, sourced in Sri Lanka and supplied to businesses looking for dependable agricultural materials.",
+    title: "Sanduwara Lanka | Sri Lankan Coconut Raw Materials Supplier",
+    description: "Quality coconut husks, coconut coir fibre, and coconut husk chips sourced from Sri Lanka's coconut-growing regions. Reliable agricultural raw materials supplier for businesses worldwide.",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Sanduwara Lanka - Coconut husks in Sri Lankan plantation",
+        alt: "Sanduwara Lanka - Coconut husks and coir materials in Sri Lankan plantation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanduwara Lanka | Sri Lankan Coconut Coir Supplier",
-    description: "Quality coconut husks and natural coconut coir, sourced in Sri Lanka and supplied to businesses looking for dependable agricultural materials.",
+    title: "Sanduwara Lanka | Sri Lankan Coconut Raw Materials Supplier",
+    description: "Quality coconut husks, coconut coir fibre, and coconut husk chips sourced from Sri Lanka's coconut-growing regions. Reliable agricultural raw materials supplier for businesses worldwide.",
     images: ["/images/og-image.jpg"],
   },
   verification: {
@@ -61,12 +62,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-cocoa">
+      <body className="min-h-full flex flex-col bg-white text-navy">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

@@ -1,13 +1,23 @@
-import { Metadata } from "next";
-import { faqData } from "@/lib/config";
+"use client";
+
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import FAQItem from "@/components/FAQItem";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions",
-  description: "Find answers to common questions about our coconut coir products, bulk orders, quotations, and supply arrangements.",
-};
-
 export default function FAQPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { faqData } = config;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Hero Section */}

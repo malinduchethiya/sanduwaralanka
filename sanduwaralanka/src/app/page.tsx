@@ -1,24 +1,41 @@
-import Link from "next/link";
-import { businessConfig, products, whyChooseUs, processSteps } from "@/lib/config";
+"use client";
 
-const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.replace(/[^0-9]/g, "")}`;
+import Link from "next/link";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
+
 const whatsappMessage = encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.");
 
 export default function HomePage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business, products, whyChooseUs, processSteps } = config;
+  const whatsappUrl = `https://wa.me/${business.whatsapp?.replace(/[^0-9]/g, "") || ""}?text=${whatsappMessage}`;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-green border-t-transparent mx-auto mb-4"></div>
+          <p className="text-slate">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Hero Section - Asymmetric Split Screen */}
-      <section className="relative min-h-[90vh] md:min-h-[100vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[90vh] md:min-h-[100vh] flex items-center overflow-hidden bg-gradient-hero">
         <div className="container-wide mx-auto px-6 md:px-12">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             {/* Left Side - Content (45%) */}
-            <div className="lg:col-span-5 order-2 lg:order-1 fade-in-up">
-              <span className="eyebrow">SRI LANKAN COCONUT COIR SUPPLIER</span>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-cocoa leading-[1.1] mb-6 text-balance">
-                Nature&apos;s raw material.<br />Ready for your business.
+            <div className="lg:col-span-5 order-2 lg:order-1 fade-in-up slide-in-left">
+              <span className="eyebrow">SRI LANKAN COCONUT RAW MATERIALS</span>
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold text-navy leading-[1.1] mb-6 text-balance">
+                From Coconut Husks to<br />
+                <span className="text-green">Valuable Natural Materials</span>
               </h1>
-              <p className="text-lg md:text-xl text-muted leading-relaxed mb-8 max-w-lg">
-                Quality coconut husks and natural coconut coir, sourced in Sri Lanka and supplied to businesses looking for dependable agricultural materials.
+              <p className="text-lg md:text-xl text-slate leading-relaxed mb-8 max-w-lg">
+                {business.description}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link
@@ -34,27 +51,49 @@ export default function HomePage() {
                   Explore Our Products
                 </Link>
               </div>
-              <p className="text-sm text-muted font-medium">
+              <p className="text-sm text-slate font-medium">
                 Direct supplier &bull; Bulk inquiries welcome
               </p>
             </div>
 
             {/* Right Side - Image (55%) */}
-            <div className="lg:col-span-7 order-1 lg:order-2 relative fade-in-up-delay-1">
-              <div className="aspect-[4/3] md:aspect-[16/10] relative overflow-hidden rounded-xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+            <div className="lg:col-span-7 order-1 lg:order-2 relative fade-in-up slide-in-right" style={{ animationDelay: '0.1s' }}>
+              <div className="aspect-hero relative overflow-hidden organic-mask-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/hero-coconut-husks.svg"
                   alt="Naturally collected coconut husks in a Sri Lankan coconut plantation with lush green palms and tropical sunlight"
                   className="absolute inset-0 w-full h-full object-cover opacity-90"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-cocoa/20 via-transparent to-transparent" aria-hidden="true" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/20 via-transparent to-transparent" aria-hidden="true" />
               </div>
               {/* Decorative accent */}
-              <div className="absolute -bottom-8 -right-8 md:-bottom-12 md:-right-16 w-32 h-32 md:w-48 md:h-48 border-2 border-chocolate/30 rounded-full opacity-50" aria-hidden="true" />
-              <div className="absolute -top-8 -left-8 md:-top-12 md:-left-16 w-24 h-24 md:w-32 md:h-32 border-2 border-green-50/50 rounded-full opacity-50" aria-hidden="true" />
+              <div className="absolute -bottom-8 -right-8 md:-bottom-12 md:-right-16 w-32 h-32 md:w-48 md:h-48 border-2 border-green/30 rounded-full opacity-50" aria-hidden="true" />
+              <div className="absolute -top-8 -left-8 md:-top-12 md:-left-16 w-24 h-24 md:w-32 md:h-32 border-2 border-sky/50 rounded-full opacity-50" aria-hidden="true" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Strip */}
+      <section className="section-sm bg-white border-y border-divider" aria-labelledby="trust-heading">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            {whyChooseUs.map((item, index) => (
+              <div key={item.title} className="text-center fade-in-up" style={{ animationDelay: `${(index + 1) * 0.1}s` }}>
+                <div className="w-10 h-10 mx-auto mb-3 flex items-center justify-center bg-green/10 rounded-full">
+                  <svg className="w-5 h-5 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    {index === 0 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />}
+                    {index === 1 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />}
+                    {index === 2 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />}
+                    {index === 3 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h4m4 0h4m-8-4v4m0-12v4m0 12v4" />}
+                  </svg>
+                </div>
+                <h3 className="text-sm font-semibold text-navy mb-1">{item.title}</h3>
+                <p className="text-xs text-slate">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -64,35 +103,35 @@ export default function HomePage() {
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <span className="eyebrow">OUR MATERIALS</span>
-            <h2 id="products-heading" className="text-4xl md:text-5xl text-cocoa mb-6 text-balance">
-              Natural materials.<br />Multiple possibilities.
+            <h2 id="products-heading" className="text-5xl md:text-6xl text-navy mb-6 text-balance">
+              Natural Materials.<br />Multiple Possibilities.
             </h2>
-            <p className="text-lg md:text-xl text-muted leading-relaxed">
+            <p className="text-lg md:text-xl text-slate leading-relaxed">
               Discover coconut-based raw materials collected and supplied for businesses across Sri Lanka and beyond.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
             {products.map((product, index) => (
-              <article key={product.id} className="product-card group fade-in-up" style={{ animationDelay: `${(index + 1) * 0.1}s` }}>
-                <div className="aspect-[4/3] relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <article key={product.id} className="fade-in-up" style={{ animationDelay: `${(index + 1) * 0.1}s` }}>
+                <div className="aspect-4-3 relative overflow-hidden organic-mask mb-6">
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                   <img
-                    src={product.image}
+                    src={product.image || "/images/coconut-husks.svg"}
                     alt={`${product.name} - ${product.shortDescription}`}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     loading="lazy"
                   />
                 </div>
                 <div className="p-6 md:p-8">
-                  <h3 className="text-xl md:text-2xl text-cocoa mb-3">{product.name}</h3>
-                  <p className="text-muted mb-6">{product.shortDescription}</p>
+                  <h3 className="text-2xl md:text-3xl text-navy mb-3">{product.name}</h3>
+                  <p className="text-slate mb-6">{product.shortDescription}</p>
                   <Link
                     href={`/products/${product.id}`}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-coconut-green hover:text-coconut-green-light transition-colors focus-visible"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-green hover:text-green-light transition-colors focus-visible"
                   >
                     View Product
-                    <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="w-4 h-4 transition-transform hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </Link>
@@ -110,28 +149,31 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="section bg-sky-soft" aria-labelledby="why-choose-heading">
+      <section className="section bg-sky-light" aria-labelledby="why-choose-heading">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <span className="eyebrow">WHY CHOOSE US</span>
-            <h2 id="why-choose-heading" className="text-4xl md:text-5xl text-cocoa mb-6 text-balance">
-              Rooted in nature.<br />Built on reliability.
+            <h2 id="why-choose-heading" className="text-5xl md:text-6xl text-navy mb-6 text-balance">
+              Rooted in Nature.<br />Built on Reliability.
             </h2>
+            <p className="text-lg md:text-xl text-slate leading-relaxed">
+              We connect Sri Lanka&apos;s coconut-growing regions with businesses that depend on quality natural raw materials.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUs.map((item, index) => (
               <div key={item.title} className="fade-in-up text-center" style={{ animationDelay: `${(index + 1) * 0.1}s` }}>
                 <div className="w-14 h-14 md:w-16 md:h-16 mx-auto mb-6 flex items-center justify-center bg-white border border-divider rounded-full">
-                  <svg className="w-7 h-7 md:w-8 md:h-8 text-coconut-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-7 h-7 md:w-8 md:h-8 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     {index === 0 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />}
                     {index === 1 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />}
                     {index === 2 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />}
                     {index === 3 && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h4m4 0h4m-8-4v4m0-12v4m0 12v4" />}
                   </svg>
                 </div>
-                <h3 className="text-lg md:text-xl text-cocoa mb-2">{item.title}</h3>
-                <p className="text-muted text-sm md:text-base">{item.description}</p>
+                <h3 className="text-lg md:text-xl text-navy mb-2">{item.title}</h3>
+                <p className="text-sm md:text-base text-slate">{item.description}</p>
               </div>
             ))}
           </div>
@@ -143,33 +185,28 @@ export default function HomePage() {
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <span className="eyebrow">OUR PROCESS</span>
-            <h2 id="process-heading" className="text-4xl md:text-5xl text-cocoa mb-6 text-balance">
-              From coconut plantation<br />to your business.
+            <h2 id="process-heading" className="text-5xl md:text-6xl text-navy mb-6 text-balance">
+              From Coconut Plantation<br />to Your Business.
             </h2>
           </div>
 
           <div className="relative">
             {/* Connecting line on desktop */}
-            <div className="hidden lg:block absolute top-10 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-2.5rem)] bg-divider" aria-hidden="true" />
+            <div className="hidden lg:block absolute top-10 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-2.5rem)] bg-green/20" aria-hidden="true" />
 
             <div className="grid md:grid-cols-3 gap-12 lg:gap-16 relative">
               {processSteps.map((step, index) => (
                 <div key={step.number} className="relative fade-in-up" style={{ animationDelay: `${(index + 1) * 0.15}s` }}>
                   <div className="text-center md:text-left lg:text-center">
-                    <span className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-chocolate/10 block mb-2">{step.number}</span>
-                    <h3 className="text-xl md:text-2xl text-cocoa mb-3">{step.title}</h3>
-                    <p className="text-muted">{step.description}</p>
+                    <span className="text-6xl md:text-7xl lg:text-8xl font-extrabold text-green/10 block mb-2">{step.number}</span>
+                    <h3 className="text-xl md:text-2xl text-navy mb-3">{step.title}</h3>
+                    <p className="text-slate">{step.description}</p>
                   </div>
 
                   {/* Step image placeholder */}
-                  <div className="mt-8 aspect-[4/3] relative overflow-hidden rounded-xl">
-                    <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
-                    <img
-                      src={`/images/process-${step.number}.jpg`}
-                      alt={`Process step ${step.number}: ${step.title}`}
-                      className="absolute inset-0 w-full h-full object-cover opacity-80"
-                      loading="lazy"
-                    />
+                  <div className="mt-8 aspect-4-3 relative overflow-hidden organic-mask">
+                    <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
+                    <div className="absolute inset-0 w-full h-full object-cover opacity-80 bg-gradient-to-br from-sky via-green-soft to-white" />
                   </div>
                 </div>
               ))}
@@ -179,23 +216,23 @@ export default function HomePage() {
       </section>
 
       {/* Sustainability Section */}
-      <section className="section bg-white relative overflow-hidden" aria-labelledby="sustainability-heading">
+      <section className="section bg-gradient-green-sky relative overflow-hidden" aria-labelledby="sustainability-heading">
         <div className="container-wide mx-auto px-6">
-          <div className="relative aspect-[2/1] md:aspect-[3/1] rounded-2xl overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+          <div className="relative aspect-hero md:aspect-[3/1] organic-mask overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
             <img
               src="/images/sustainability.svg"
               alt="Natural coconut husks and tropical greenery in a Sri Lankan coconut plantation"
               className="absolute inset-0 w-full h-full object-cover opacity-90"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-cocoa/40 via-cocoa/10 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy/40 via-navy/10 to-transparent" aria-hidden="true" />
 
             <div className="relative z-10 flex items-center h-full p-8 md:p-16 lg:p-24">
               <div className="max-w-2xl">
                 <span className="eyebrow text-white/80">SUSTAINABILITY</span>
-                <h2 id="sustainability-heading" className="text-4xl md:text-5xl lg:text-6xl text-white font-bold mb-6 leading-tight text-balance">
-                  Making more of nature&apos;s resources.
+                <h2 id="sustainability-heading" className="text-5xl md:text-6xl lg:text-7xl text-white font-bold mb-6 leading-tight text-balance">
+                  Making More of Nature&apos;s Resources.
                 </h2>
                 <p className="text-lg md:text-xl text-white/90 leading-relaxed">
                   Coconut husks and coir are natural materials that can be used in suitable agricultural, horticultural, and industrial applications.
@@ -213,10 +250,10 @@ export default function HomePage() {
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-3xl mx-auto fade-in-up">
             <span className="eyebrow">GET IN TOUCH</span>
-            <h2 id="cta-heading" className="text-4xl md:text-5xl lg:text-6xl text-cocoa mb-6 leading-tight text-balance">
-              Looking for a dependable<br />coconut coir supplier?
+            <h2 id="cta-heading" className="text-5xl md:text-6xl lg:text-7xl text-navy mb-6 leading-tight text-balance">
+              Looking for a Dependable<br />Coconut Raw-Material Supplier?
             </h2>
-            <p className="text-lg md:text-xl text-muted mb-10 leading-relaxed">
+            <p className="text-lg md:text-xl text-slate mb-10 leading-relaxed">
               Tell us what you need. We&apos;ll help you understand product availability, quantities, and pricing.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -224,7 +261,7 @@ export default function HomePage() {
                 Contact Our Team
               </Link>
               <a
-                href={`${whatsappUrl}?text=${whatsappMessage}`}
+                href={`${whatsappUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp btn-lg focus-visible"

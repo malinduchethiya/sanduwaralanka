@@ -1,13 +1,22 @@
-import { Metadata } from "next";
-import { businessConfig } from "@/lib/config";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Sanduwara Lanka Privacy Policy - How we collect, use, and protect your information.",
-};
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 export default function PrivacyPage() {
+  const { config, isLoading } = useSiteConfig();
+  const { business } = config;
   const lastUpdated = "December 5, 2026";
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -137,10 +146,10 @@ export default function PrivacyPage() {
               If you have questions about this Privacy Policy or our data practices, please contact us:
             </p>
             <address className="not-italic text-muted leading-relaxed mb-8">
-              <p><strong>{businessConfig.name}</strong></p>
-              <p>{businessConfig.address}</p>
-              <p>Phone: <a href={`tel:${businessConfig.phone.replace(/[^0-9+]/g, "")}`} className="text-coconut-green hover:underline">{businessConfig.phone}</a></p>
-              <p>Email: <a href={`mailto:${businessConfig.email}`} className="text-coconut-green hover:underline">{businessConfig.email}</a></p>
+              <p><strong>{business.name}</strong></p>
+              <p>{business.address}</p>
+              <p>Phone: <a href={`tel:${business.phone.replace(/[^0-9+]/g, "")}`} className="text-coconut-green hover:underline">{business.phone}</a></p>
+              <p>Email: <a href={`mailto:${business.email}`} className="text-coconut-green hover:underline">{business.email}</a></p>
             </address>
 
             <hr className="border-divider my-12" />

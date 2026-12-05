@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { businessConfig, products, navItems, whyChooseUs, processSteps, faqData } from "@/lib/config";
+import { useSiteConfig, getImageUrl } from "@/hooks/useSiteConfig";
 
 type BusinessConfig = typeof businessConfig;
 type ProductsConfig = typeof products;
@@ -169,61 +170,23 @@ function ImageUploader({
 }
 
 export default function AdminPanel() {
-  const [config, setConfig] = useState<ConfigData>(defaultConfig);
+  const { config, isLoading, refresh } = useSiteConfig();
   const [activeSection, setActiveSection] = useState<string>("business");
   const [isDirty, setIsDirty] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [isLoading, setIsLoading] = useState(true);
 
-  // Load config on mount - check Firebase first, then fallback to localStorage
+  // Local state for form editing - initialized from config
+  const [formConfig, setFormConfig] = useState<ConfigData>(defaultConfig);
+
+  // Sync formConfig with config when it loads
   useEffect(() => {
-    const loadConfig = async () => {
-      try {
-        // Try Firebase first if available
-        if (isFirebaseAvailable) {
-          const res = await fetch("/api/admin/config");
-          if (res.ok) {
-            const { data } = await res.json();
-            if (data) {
-              setConfig(data);
-              setIsLoading(false);
-              return;
-            }
-          }
-        }
-        // Fallback to localStorage
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          try {
-            setConfig(JSON.parse(stored));
-          } catch (e) {
-            console.error("Failed to parse stored config:", e);
-          }
-        }
-      } catch (e) {
-        console.log("Firebase not available, using localStorage");
-        // Fallback to localStorage on error
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          try {
-            setConfig(JSON.parse(stored));
-          } catch (e) {
-            console.error("Failed to parse stored config:", e);
-          }
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadConfig();
-  }, [isFirebaseAvailable]);
-
-  // Determine display mode after config is loaded
-  const useFirebase = isFirebaseAvailable && isLoading === false;
+    if (!isLoading) {
+      setFormConfig(config);
+    }
+  }, [config, isLoading]);
 
   const handleChange = (section: string, field: string, value: any) => {
-    setConfig(prev => ({
+    setFormConfig(prev => ({
       ...prev,
       [section]: {
         ...(prev[section as keyof ConfigData] as object),
@@ -234,7 +197,7 @@ export default function AdminPanel() {
   };
 
   const handleArrayChange = (section: "products" | "navigation" | "whyChooseUs" | "processSteps" | "faqData", index: number, field: string, value: any) => {
-    setConfig(prev => {
+    setFormConfig(prev => {
       const arr = [...(prev[section] as any[])];
       arr[index] = { ...arr[index], [field]: value };
       return { ...prev, [section]: arr };
@@ -243,7 +206,7 @@ export default function AdminPanel() {
   };
 
   const handleAddItem = (section: "products" | "navigation" | "whyChooseUs" | "processSteps" | "faqData", newItem: any) => {
-    setConfig(prev => ({
+    setFormConfig(prev => ({
       ...prev,
       [section]: [...(prev[section] as any[]), newItem],
     }));
@@ -251,7 +214,7 @@ export default function AdminPanel() {
   };
 
   const handleRemoveItem = (section: "products" | "navigation" | "whyChooseUs" | "processSteps" | "faqData", index: number) => {
-    setConfig(prev => {
+    setFormConfig(prev => {
       const arr = [...(prev[section] as any[])];
       arr.splice(index, 1);
       return { ...prev, [section]: arr };
@@ -262,19 +225,18 @@ export default function AdminPanel() {
   const handleSave = async () => {
     setSaveStatus("saving");
     try {
-      console.log("Saving with useFirebase:", useFirebase, "isFirebaseAvailable:", isFirebaseAvailable);
-      if (useFirebase) {
-        const res = await fetch("/api/admin/config", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: config }),
-        });
-        console.log("Save response:", res.status, await res.text());
-        if (!res.ok) throw new Error("Failed to save to Firebase");
-      } else {
-        // Fallback to localStorage
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      const res = await fetch("/api/admin/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: formConfig }),
+      });
+      const responseText = await res.text();
+      console.log("Save response:", res.status, responseText);
+      if (!res.ok) {
+        throw new Error(`Failed to save: ${res.status} - ${responseText}`);
       }
+      // Refresh config after successful save
+      refresh();
       setSaveStatus("saved");
       setIsDirty(false);
       setTimeout(() => setSaveStatus("idle"), 2000);
@@ -285,7 +247,7 @@ export default function AdminPanel() {
   };
 
   const handleExport = () => {
-    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(formConfig, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -301,7 +263,7 @@ export default function AdminPanel() {
     reader.onload = (event) => {
       try {
         const imported = JSON.parse(event.target?.result as string);
-        setConfig(imported);
+        setFormConfig(imported);
         setIsDirty(true);
       } catch (err) {
         alert("Invalid JSON file");
@@ -312,8 +274,8 @@ export default function AdminPanel() {
 
   const handleReset = () => {
     if (confirm("Reset all changes to defaults? This cannot be undone.")) {
-      localStorage.removeItem(STORAGE_KEY);
-      setConfig(defaultConfig);
+      localStorage.removeItem("sanduwaralanka_admin_config");
+      setFormConfig(defaultConfig);
       setIsDirty(false);
     }
   };
@@ -327,6 +289,17 @@ export default function AdminPanel() {
     { id: "faqData", label: "FAQ", icon: "❓" },
   ];
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
+          <p className="text-muted">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -335,17 +308,9 @@ export default function AdminPanel() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
               <h1 className="text-xl font-bold text-chocolate">Admin Panel</h1>
-              {/* Display mode badge - no async state dependency */}
-              {isLoading ? (
-                <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded animate-pulse">Loading...</span>
-              ) : isFirebaseAvailable ? (
-                <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded flex items-center gap-1">
-                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                  Firebase Connected
-                </span>
-              ) : (
-                <span className="px-2 py-1 text-xs bg-sky-100 text-sky-800 rounded">LocalStorage Mode</span>
-              )}
+              <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">
+                Live from Firestore
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -415,7 +380,7 @@ export default function AdminPanel() {
               </ul>
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-xs text-gray-500">
-                  Changes saved to localStorage. Connect to backend API for persistence.
+                  Changes saved to Firestore. Refresh to see updates on site.
                 </p>
               </div>
             </nav>
@@ -424,22 +389,22 @@ export default function AdminPanel() {
           {/* Main Content */}
           <main className="flex-1">
             {activeSection === "business" && (
-              <BusinessSection config={config.business} onChange={handleChange} />
+              <BusinessSection config={formConfig.business} onChange={handleChange} />
             )}
             {activeSection === "navigation" && (
-              <NavigationSection config={config.navigation} onChange={handleArrayChange as any} onAdd={handleAddItem as any} onRemove={handleRemoveItem as any} />
+              <NavigationSection config={formConfig.navigation} onChange={handleArrayChange} onAdd={handleAddItem} onRemove={handleRemoveItem} />
             )}
             {activeSection === "products" && (
-              <ProductsSection config={config.products} onChange={handleArrayChange as any} onAdd={handleAddItem as any} onRemove={handleRemoveItem as any} />
+              <ProductsSection config={formConfig.products} onChange={handleArrayChange} onAdd={handleAddItem} onRemove={handleRemoveItem} />
             )}
             {activeSection === "whyChooseUs" && (
-              <WhyChooseUsSection config={config.whyChooseUs} onChange={handleArrayChange as any} onAdd={handleAddItem as any} onRemove={handleRemoveItem as any} />
+              <WhyChooseUsSection config={formConfig.whyChooseUs} onChange={handleArrayChange} onAdd={handleAddItem} onRemove={handleRemoveItem} />
             )}
             {activeSection === "processSteps" && (
-              <ProcessStepsSection config={config.processSteps} onChange={handleArrayChange as any} onAdd={handleAddItem as any} onRemove={handleRemoveItem as any} />
+              <ProcessStepsSection config={formConfig.processSteps} onChange={handleArrayChange} onAdd={handleAddItem} onRemove={handleRemoveItem} />
             )}
             {activeSection === "faqData" && (
-              <FAQSection config={config.faqData} onChange={handleArrayChange as any} onAdd={handleAddItem as any} onRemove={handleRemoveItem as any} />
+              <FAQSection config={formConfig.faqData} onChange={handleArrayChange} onAdd={handleAddItem} onRemove={handleRemoveItem} />
             )}
           </main>
         </div>
@@ -523,9 +488,9 @@ function BusinessSection({ config, onChange }: { config: typeof businessConfig; 
 
 function NavigationSection({ config, onChange, onAdd, onRemove }: {
   config: typeof navItems;
-  onChange: (section: string, index: number, field: string, value: any) => void;
-  onAdd: (section: string, newItem: any) => void;
-  onRemove: (section: string, index: number) => void;
+  onChange: (section: "navigation", index: number, field: string, value: any) => void;
+  onAdd: (section: "navigation", newItem: any) => void;
+  onRemove: (section: "navigation", index: number) => void;
 }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -572,9 +537,9 @@ function NavigationSection({ config, onChange, onAdd, onRemove }: {
 
 function ProductsSection({ config, onChange, onAdd, onRemove }: {
   config: typeof products;
-  onChange: (section: string, index: number, field: string, value: any) => void;
-  onAdd: (section: string, newItem: any) => void;
-  onRemove: (section: string, index: number) => void;
+  onChange: (section: "products", index: number, field: string, value: any) => void;
+  onAdd: (section: "products", newItem: any) => void;
+  onRemove: (section: "products", index: number) => void;
 }) {
   const productFields = [
     { key: "id", label: "ID (slug)", type: "text" },
@@ -740,9 +705,9 @@ function ProductsSection({ config, onChange, onAdd, onRemove }: {
 
 function WhyChooseUsSection({ config, onChange, onAdd, onRemove }: {
   config: typeof whyChooseUs;
-  onChange: (section: string, index: number, field: string, value: any) => void;
-  onAdd: (section: string, newItem: any) => void;
-  onRemove: (section: string, index: number) => void;
+  onChange: (section: "whyChooseUs", index: number, field: string, value: any) => void;
+  onAdd: (section: "whyChooseUs", newItem: any) => void;
+  onRemove: (section: "whyChooseUs", index: number) => void;
 }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -793,9 +758,9 @@ function WhyChooseUsSection({ config, onChange, onAdd, onRemove }: {
 
 function ProcessStepsSection({ config, onChange, onAdd, onRemove }: {
   config: typeof processSteps;
-  onChange: (section: string, index: number, field: string, value: any) => void;
-  onAdd: (section: string, newItem: any) => void;
-  onRemove: (section: string, index: number) => void;
+  onChange: (section: "processSteps", index: number, field: string, value: any) => void;
+  onAdd: (section: "processSteps", newItem: any) => void;
+  onRemove: (section: "processSteps", index: number) => void;
 }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -854,9 +819,9 @@ function ProcessStepsSection({ config, onChange, onAdd, onRemove }: {
 
 function FAQSection({ config, onChange, onAdd, onRemove }: {
   config: typeof faqData;
-  onChange: (section: string, index: number, field: string, value: any) => void;
-  onAdd: (section: string, newItem: any) => void;
-  onRemove: (section: string, index: number) => void;
+  onChange: (section: "faqData", index: number, field: string, value: any) => void;
+  onAdd: (section: "faqData", newItem: any) => void;
+  onRemove: (section: "faqData", index: number) => void;
 }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
