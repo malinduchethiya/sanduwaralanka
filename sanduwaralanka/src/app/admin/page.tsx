@@ -28,7 +28,145 @@ const defaultConfig: ConfigData = {
   faqData: faqData,
 };
 
+// Determine Firebase availability synchronously from env vars
+// This avoids hydration mismatch since it doesn't depend on async state
+const isFirebaseAvailable =
+  typeof window === "undefined"
+    ? false
+    : !!(process.env.NEXT_PUBLIC_FIREBASE_API_KEY &&
+      process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN &&
+      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
+
 const STORAGE_KEY = "sanduwaralanka_admin_config";
+
+// Image Upload Component
+function ImageUploader({
+  value,
+  onChange,
+  uploadPath,
+  label = "Image",
+  previewWidth = 200
+}: {
+  value: string;
+  onChange: (url: string) => void;
+  uploadPath: string;
+  label?: string;
+  previewWidth?: number;
+}) {
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"];
+    if (!allowedTypes.includes(file.type)) {
+      setUploadError("Invalid file type. Allowed: JPEG, PNG, WebP, SVG");
+      return;
+    }
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError("File too large. Max size: 5MB");
+      return;
+    }
+
+    setIsUploading(true);
+    setUploadError(null);
+
+    try {
+      // Preview the file immediately
+      const objectUrl = URL.createObjectURL(file);
+      setPreview(objectUrl);
+
+      // Upload to server
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("path", uploadPath);
+
+      const res = await fetch("/api/admin/upload-image", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Upload failed");
+      }
+
+      // Use the returned public URL
+      onChange(data.url);
+      URL.revokeObjectURL(objectUrl);
+      setPreview(null);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "Upload failed");
+      if (preview) {
+        URL.revokeObjectURL(preview);
+        setPreview(null);
+      }
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleRemove = () => {
+    onChange("");
+    setPreview(null);
+  };
+
+  const displayImage = preview || value;
+
+  return (
+    <div className="space-y-3">
+      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+
+      {/* Current Image Preview */}
+      {displayImage && (
+        <div className="relative inline-block">
+          <img
+            src={displayImage}
+            alt={`${label} preview`}
+            className="max-w-[300px] max-h-[200px] rounded-lg border border-gray-200"
+          />
+          <button
+            type="button"
+            onClick={handleRemove}
+            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* Upload Input */}
+      <div className="flex items-center gap-4">
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/svg+xml"
+          onChange={handleFileSelect}
+          disabled={isUploading}
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-chocolate focus:border-chocolate file:mr-4 file:py-1.5 file:px-3 file:border-0 file:text-sm file:font-medium file:bg-chocolate file:text-white hover:file:bg-chocolate-dark"
+        />
+        {isUploading && (
+          <span className="text-sm text-chocolate animate-pulse">Uploading...</span>
+        )}
+      </div>
+
+      {uploadError && (
+        <p className="text-sm text-red-500">{uploadError}</p>
+      )}
+
+      {/* Current URL (read-only) */}
+      {value && !displayImage && (
+        <p className="text-xs text-gray-500 font-mono truncate max-w-[300px]">{value}</p>
+      )}
+    </div>
+  );
+}
 
 export default function AdminPanel() {
   const [config, setConfig] = useState<ConfigData>(defaultConfig);
@@ -36,24 +174,36 @@ export default function AdminPanel() {
   const [isDirty, setIsDirty] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [isLoading, setIsLoading] = useState(true);
-  const [useFirebase, setUseFirebase] = useState(false);
 
-  // Check if Firebase is configured and load config
+  // Load config on mount - check Firebase first, then fallback to localStorage
   useEffect(() => {
-    const checkFirebase = async () => {
+    const loadConfig = async () => {
       try {
-        const res = await fetch("/api/admin/config");
-        if (res.ok) {
-          const { data } = await res.json();
-          if (data) {
-            setConfig(data);
-            setUseFirebase(true);
+        // Try Firebase first if available
+        if (isFirebaseAvailable) {
+          const res = await fetch("/api/admin/config");
+          if (res.ok) {
+            const { data } = await res.json();
+            if (data) {
+              setConfig(data);
+              setIsLoading(false);
+              return;
+            }
+          }
+        }
+        // Fallback to localStorage
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            setConfig(JSON.parse(stored));
+          } catch (e) {
+            console.error("Failed to parse stored config:", e);
           }
         }
       } catch (e) {
         console.log("Firebase not available, using localStorage");
-        // Fallback to localStorage
-        const stored = localStorage.getItem("sanduwaralanka_admin_config");
+        // Fallback to localStorage on error
+        const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           try {
             setConfig(JSON.parse(stored));
@@ -65,8 +215,12 @@ export default function AdminPanel() {
         setIsLoading(false);
       }
     };
-    checkFirebase();
-  }, []);
+
+    loadConfig();
+  }, [isFirebaseAvailable]);
+
+  // Determine display mode after config is loaded
+  const useFirebase = isFirebaseAvailable && isLoading === false;
 
   const handleChange = (section: string, field: string, value: any) => {
     setConfig(prev => ({
@@ -108,16 +262,18 @@ export default function AdminPanel() {
   const handleSave = async () => {
     setSaveStatus("saving");
     try {
+      console.log("Saving with useFirebase:", useFirebase, "isFirebaseAvailable:", isFirebaseAvailable);
       if (useFirebase) {
         const res = await fetch("/api/admin/config", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ data: config }),
         });
+        console.log("Save response:", res.status, await res.text());
         if (!res.ok) throw new Error("Failed to save to Firebase");
       } else {
         // Fallback to localStorage
-        localStorage.setItem("sanduwaralanka_admin_config", JSON.stringify(config));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       }
       setSaveStatus("saved");
       setIsDirty(false);
@@ -179,9 +335,10 @@ export default function AdminPanel() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
               <h1 className="text-xl font-bold text-chocolate">Admin Panel</h1>
+              {/* Display mode badge - no async state dependency */}
               {isLoading ? (
                 <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded animate-pulse">Loading...</span>
-              ) : useFirebase ? (
+              ) : isFirebaseAvailable ? (
                 <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded flex items-center gap-1">
                   <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                   Firebase Connected
@@ -331,6 +488,17 @@ function BusinessSection({ config, onChange }: { config: typeof businessConfig; 
         ))}
       </div>
 
+      {/* Hero Image */}
+      <div className="mt-8 pt-6 border-t border-gray-200">
+        <h3 className="text-lg font-semibold text-cocoa mb-4">Hero Image</h3>
+        <ImageUploader
+          value={config.heroImage || ""}
+          onChange={(url) => onChange("business", "heroImage", url)}
+          uploadPath="hero"
+          label="Hero Background Image"
+        />
+      </div>
+
       {/* Social Links */}
       <div className="mt-8 pt-6 border-t border-gray-200">
         <h3 className="text-lg font-semibold text-cocoa mb-4">Social Links</h3>
@@ -414,7 +582,6 @@ function ProductsSection({ config, onChange, onAdd, onRemove }: {
     { key: "category", label: "Category", type: "text" },
     { key: "shortDescription", label: "Short Description", type: "textarea" },
     { key: "description", label: "Full Description", type: "textarea" },
-    { key: "image", label: "Image Path", type: "text" },
     { key: "packaging", label: "Packaging", type: "text" },
     { key: "minimumOrder", label: "Min Order", type: "text" },
     { key: "supplyInfo", label: "Supply Info", type: "textarea" },
@@ -431,7 +598,7 @@ function ProductsSection({ config, onChange, onAdd, onRemove }: {
             category: "Category",
             shortDescription: "",
             description: "",
-            image: "/images/new-product.svg",
+            image: "",
             specifications: [],
             applications: [],
             packaging: "",
@@ -456,6 +623,15 @@ function ProductsSection({ config, onChange, onAdd, onRemove }: {
               </button>
             </div>
             <div className="p-4 space-y-4">
+              {/* Product Image */}
+              <div>
+                <ImageUploader
+                  value={product.image || ""}
+                  onChange={(url) => onChange("products", index, "image", url)}
+                  uploadPath={`products/${product.id}`}
+                  label="Product Image"
+                />
+              </div>
               <div className="grid md:grid-cols-2 gap-4">
                 {productFields.map((field) => (
                   <div key={field.key} className={field.type === "textarea" ? "md:col-span-2" : ""}>

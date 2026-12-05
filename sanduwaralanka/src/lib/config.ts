@@ -13,6 +13,7 @@ export interface BusinessConfig {
   address: string;
   operatingHours: string;
   description: string;
+  heroImage?: string;
   socialLinks: {
     facebook?: string;
     instagram?: string;
@@ -48,6 +49,7 @@ export const businessConfig: BusinessConfig = {
   address: "Coconut Estate, Kurunegala District, Sri Lanka",
   operatingHours: "Monday - Saturday: 8:00 AM - 5:00 PM",
   description: "Quality coconut husks and natural coconut coir, sourced in Sri Lanka and supplied to businesses looking for dependable agricultural materials.",
+  heroImage: "/images/hero-coconut-husks.svg",
   socialLinks: {
     facebook: "https://facebook.com/sanduwaralanka",
     instagram: "https://instagram.com/sanduwaralanka",
