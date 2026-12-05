@@ -1,0 +1,31 @@
+<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="chipsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F7F4EC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A8D5A2;stop-opacity:0.3" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#chipsBg)"/>
+  <g fill="#6B422E">
+    <!-- Grid of chips -->
+    <g transform="translate(80, 80)">
+      <rect x="0" y="0" width="50" height="50" rx="4" fill="#543324"/>
+      <rect x="3" y="3" width="44" height="44" rx="3" fill="#6B422E"/>
+      <rect x="70" y="0" width="50" height="50" rx="4" fill="#4A372B"/>
+      <rect x="73" y="3" width="44" height="44" rx="3" fill="#6B422E"/>
+      <rect x="140" y="0" width="50" height="50" rx="4" fill="#543324"/>
+      <rect x="143" y="3" width="44" height="44" rx="3" fill="#6B422E"/>
+      <rect x="0" y="70" width="50" height="50" rx="4" fill="#4A372B"/>
+      <rect x="3" y="73" width="44" height="44" rx="3" fill="#6B422E"/>
+      <rect x="70" y="70" width="50" height="50" rx="4" fill="#543324"/>
+      <rect x="73" y="73" width="44" height="44" rx="3" fill="#6B422E"/>
+      <rect x="140" y="70" width="50" height="50" rx="4" fill="#4A372B"/>
+      <rect x="143" y="73" width="44" height="44" rx="3" fill="#6B422E"/>
+    </g>
+    <!-- Block outline -->
+    <rect x="200" y="250" width="200" height="120" rx="8" stroke="#543324" stroke-width="3" fill="none"/>
+    <rect x="205" y="255" width="190" height="110" rx="5" fill="#6B422E" opacity="0.2"/>
+    <text x="300" y="315" text-anchor="middle" font-family="system-ui" font-size="14" fill="#315B46" font-weight="bold">50L Compressed Block</text>
+  </g>
+  <text x="300" y="430" text-anchor="middle" font-family="system-ui" font-size="14" fill="#315B46" opacity="0.5">Coconut Husk Chips</text>
+</svg>

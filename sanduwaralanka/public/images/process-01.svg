@@ -1,0 +1,45 @@
+<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="p1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DFF2FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F7F4EC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#p1Bg)"/>
+  <!-- Collection scene -->
+  <g fill="#315B46" opacity="0.3">
+    <g transform="translate(50, 100)">
+      <path d="M0,0 Q15,-70 5,-90 Q-5,-70 30,0 Z"/>
+      <path d="M60,0 Q75,-70 65,-90 Q55,-70 90,0 Z"/>
+      <path d="M120,0 Q135,-70 125,-90 Q115,-70 150,0 Z"/>
+    </g>
+  </g>
+  <path d="M0,350 Q150,330 300,350 Q450,370 600,350 L600,450 L0,450 Z" fill="#F7F4EC"/>
+  <!-- Workers collecting -->
+  <g fill="#35251E" opacity="0.5">
+    <g transform="translate(150, 350)">
+      <circle cx="0" cy="-20" r="6"/>
+      <path d="M0,-14 L0,10"/>
+      <path d="M0,-5 L-10,5 M0,-5 L10,5"/>
+      <path d="M0,10 L-6,20 M0,10 L6,20"/>
+    </g>
+    <g transform="translate(300, 350)">
+      <circle cx="0" cy="-20" r="6"/>
+      <path d="M0,-14 L0,10"/>
+      <path d="M0,-5 L-10,5 M0,-5 L10,5"/>
+      <path d="M0,10 L-6,20 M0,10 L6,20"/>
+    </g>
+    <g transform="translate(450, 350)">
+      <circle cx="0" cy="-20" r="6"/>
+      <path d="M0,-14 L0,10"/>
+      <path d="M0,-5 L-10,5 M0,-5 L10,5"/>
+      <path d="M0,10 L-6,20 M0,10 L6,20"/>
+    </g>
+  </g>
+  <!-- Husks being collected -->
+  <g fill="#6B422E">
+    <ellipse cx="120" cy="380" rx="35" ry="18" fill="#543324"/>
+    <ellipse cx="270" cy="385" rx="40" ry="20" fill="#4A372B"/>
+    <ellipse cx="420" cy="380" rx="35" ry="18" fill="#543324"/>
+  </g>
+</svg>

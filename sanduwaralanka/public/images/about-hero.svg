@@ -1,0 +1,60 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="aboutBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#DFF2FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A8D5A2;stop-opacity:0.3" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#aboutBg)"/>
+  <!-- Plantation landscape -->
+  <g fill="#315B46" opacity="0.4">
+    <!-- Palm rows -->
+    <g transform="translate(50, 300)">
+      <path d="M0,0 Q20,-80 10,-100 Q0,-80 40,0 Z"/>
+      <path d="M80,0 Q100,-80 90,-100 Q80,-80 120,0 Z"/>
+      <path d="M160,0 Q180,-80 170,-100 Q160,-80 200,0 Z"/>
+    </g>
+    <g transform="translate(100, 400)">
+      <path d="M0,0 Q20,-60 10,-80 Q0,-60 40,0 Z"/>
+      <path d="M80,0 Q100,-60 90,-80 Q80,-60 120,0 Z"/>
+      <path d="M160,0 Q180,-60 170,-80 Q160,-60 200,0 Z"/>
+      <path d="M240,0 Q260,-60 250,-80 Q240,-60 280,0 Z"/>
+    </g>
+  </g>
+  <!-- Ground with workers -->
+  <path d="M0,550 Q200,530 400,550 Q600,570 800,550 L800,800 L0,800 Z" fill="#F7F4EC"/>
+  <!-- Workers silhouettes -->
+  <g fill="#35251E" opacity="0.5">
+    <g transform="translate(200, 550)">
+      <circle cx="0" cy="-30" r="8"/>
+      <path d="M0,-22 L0,10"/>
+      <path d="M0,-10 L-15,10 M0,-10 L15,10"/>
+      <path d="M0,10 L-10,30 M0,10 L10,30"/>
+    </g>
+    <g transform="translate(350, 570)">
+      <circle cx="0" cy="-30" r="8"/>
+      <path d="M0,-22 L0,10"/>
+      <path d="M0,-10 L-15,10 M0,-10 L15,10"/>
+      <path d="M0,10 L-10,30 M0,10 L10,30"/>
+    </g>
+    <g transform="translate(500, 550)">
+      <circle cx="0" cy="-30" r="8"/>
+      <path d="M0,-22 L0,10"/>
+      <path d="M0,-10 L-15,10 M0,-10 L15,10"/>
+      <path d="M0,10 L-10,30 M0,10 L10,30"/>
+    </g>
+    <g transform="translate(650, 580)">
+      <circle cx="0" cy="-30" r="8"/>
+      <path d="M0,-22 L0,10"/>
+      <path d="M0,-10 L-15,10 M0,-10 L15,10"/>
+      <path d="M0,10 L-10,30 M0,10 L10,30"/>
+    </g>
+  </g>
+  <!-- Husk piles near workers -->
+  <g fill="#6B422E" opacity="0.6">
+    <ellipse cx="180" cy="600" rx="40" ry="20" fill="#543324"/>
+    <ellipse cx="330" cy="620" rx="35" ry="18" fill="#543324"/>
+    <ellipse cx="480" cy="600" rx="38" ry="19" fill="#543324"/>
+    <ellipse cx="630" cy="630" rx="35" ry="18" fill="#543324"/>
+  </g>
+</svg>

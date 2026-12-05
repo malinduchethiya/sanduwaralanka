@@ -1,0 +1,27 @@
+<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="facBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A8D5A2;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#DFF2FA;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#facBg)"/>
+  <!-- Processing machinery silhouette -->
+  <g fill="#315B46" opacity="0.4">
+    <!-- Machine base -->
+    <rect x="100" y="250" width="400" height="80" rx="4" fill="#543324"/>
+    <!-- Hoppers -->
+    <path d="M180,250 L150,180 L250,180 L220,250 Z" fill="#4A372B"/>
+    <path d="M330,250 L300,180 L400,180 L370,250 Z" fill="#4A372B"/>
+    <!-- Conveyor -->
+    <rect x="200" y="180" width="200" height="20" rx="2" fill="#6B422E"/>
+    <!-- Outfeed -->
+    <path d="M400,250 L450,250 L450,330 L400,330 Z" fill="#6B422E"/>
+  </g>
+  <!-- Fibre output -->
+  <g fill="#8B5A3C" opacity="0.7">
+    <path d="M420,280 Q440,260 460,280 Q480,300 460,300 Q440,280 420,300 Z"/>
+    <path d="M430,280 Q450,260 470,280 Q490,300 470,300 Q450,280 430,300 Z"/>
+    <path d="M440,280 Q460,260 480,280 Q500,300 480,300 Q460,280 440,300 Z"/>
+  </g>
+</svg>

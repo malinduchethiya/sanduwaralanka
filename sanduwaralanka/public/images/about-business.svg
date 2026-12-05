@@ -1,0 +1,23 @@
+<svg width="600" height="450" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="bizBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DFF2FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F7F4EC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bizBg)"/>
+  <!-- Simple facility outline -->
+  <g fill="#6B422E" opacity="0.3">
+    <rect x="100" y="150" width="400" height="200" rx="4" fill="#543324"/>
+    <rect x="110" y="160" width="380" height="180" rx="3" fill="#6B422E"/>
+    <!-- Roof -->
+    <path d="M90,150 L300,50 L510,150 Z" fill="#4A372B"/>
+    <path d="M100,160 L300,70 L500,160 Z" fill="#6B422E"/>
+  </g>
+  <!-- Husk piles -->
+  <g fill="#6B422E">
+    <ellipse cx="150" cy="380" rx="50" ry="25" fill="#543324"/>
+    <ellipse cx="300" cy="385" rx="55" ry="28" fill="#4A372B"/>
+    <ellipse cx="450" cy="380" rx="48" ry="24" fill="#543324"/>
+  </g>
+</svg>

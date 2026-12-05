@@ -1,0 +1,28 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="teamBg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F7F4EC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A8D5A2;stop-opacity:0.3" />
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="150" fill="url(#teamBg3)"/>
+  <!-- Person at desk -->
+  <g fill="#35251E" opacity="0.5">
+    <g transform="translate(150, 160)">
+      <circle cx="0" cy="-20" r="6"/>
+      <path d="M0,-14 L0,10"/>
+      <path d="M0,-5 L-10,5 M0,-5 L10,5"/>
+      <path d="M0,10 L-6,20 M0,10 L6,20"/>
+    </g>
+  </g>
+  <!-- Desk -->
+  <g fill="#6B422E" opacity="0.3">
+    <rect x="60" y="200" width="180" height="40" rx="4" fill="#543324"/>
+    <rect x="70" y="210" width="160" height="20" rx="2" fill="#6B422E"/>
+  </g>
+  <!-- Phone/Computer icons -->
+  <g fill="#315B46">
+    <rect x="100" y="170" width="25" height="35" rx="3"/>
+    <rect x="175" y="170" width="35" height="25" rx="3"/>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="procHeroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DFF2FA;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A8D5A2;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#F7F4EC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#procHeroBg)"/>
+  <!-- Three step visual summary -->
+  <!-- Step 1: Collection -->
+  <g transform="translate(100, 150)">
+    <circle cx="0" cy="0" r="80" fill="#FFFFFF" opacity="0.9" stroke="#A8D5A2" stroke-width="2"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="system-ui" font-size="48" font-weight="bold" fill="#315B46">01</text>
+    <g fill="#35251E" opacity="0.5" transform="translate(0, 50)">
+      <circle cx="0" cy="-15" r="5"/>
+      <path d="M0,-10 L0,10"/>
+      <path d="M0,-2 L-8,6 M0,-2 L8,6"/>
+      <path d="M0,10 L-5,18 M0,10 L5,18"/>
+    </g>
+    <ellipse cx="-20" cy="50" rx="18" ry="10" fill="#543324"/>
+    <ellipse cx="20" cy="50" rx="18" ry="10" fill="#4A372B"/>
+  </g>
+  <!-- Step 2: Preparation -->
+  <g transform="translate(400, 150)">
+    <circle cx="0" cy="0" r="80" fill="#FFFFFF" opacity="0.9" stroke="#DFF2FA" stroke-width="2"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="system-ui" font-size="48" font-weight="bold" fill="#315B46">02</text>
+    <g fill="#543324" opacity="0.3" transform="translate(0, 30)">
+      <rect x="-30" y="0" width="60" height="40" rx="3"/>
+      <path d="M-20,0 L-30,-30 L10,-30 L0,0 Z" fill="#4A372B"/>
+      <path d="M20,0 L30,-30 L-10,-30 L0,0 Z" fill="#4A372B"/>
+    </g>
+    <g fill="#8B5A3C" opacity="0.7" transform="translate(0, 50)">
+      <path d="M-15,0 Q-5,-10 5,0 Q15,-20 15,0 Q5,10 -5,0 Q-15,-10 -15,0 Z"/>
+    </g>
+  </g>
+  <!-- Step 3: Supply -->
+  <g transform="translate(700, 150)">
+    <circle cx="0" cy="0" r="80" fill="#FFFFFF" opacity="0.9" stroke="#F7F4EC" stroke-width="2"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="system-ui" font-size="48" font-weight="bold" fill="#315B46">03</text>
+    <g fill="#6B422E" transform="translate(0, 30)">
+      <rect x="-35" y="0" width="70" height="30" rx="3" fill="#543324"/>
+      <rect x="-30" y="10" width="60" height="20" rx="2" fill="#6B422E"/>
+    </g>
+    <circle cx="-20" cy="15" r="10" fill="#35251E"/>
+    <circle cx="20" cy="15" r="10" fill="#35251E"/>
+  </g>
+  <!-- Connecting arrows -->
+  <g stroke="#315B46" stroke-width="3" fill="none" opacity="0.3">
+    <path d="M180,150 L320,150" marker-end="url(#arrowhead)"/>
+    <path d="M480,150 L620,150" marker-end="url(#arrowhead)"/>
+  </g>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#315B46" opacity="0.3"/>
+    </marker>
+  </defs>
+  <!-- Bottom: detailed process flow -->
+  <g transform="translate(100, 400)">
+    <rect x="0" y="0" width="600" height="300" rx="8" fill="#FFFFFF" opacity="0.8" stroke="#EDE6D9" stroke-width="2"/>
+    <text x="300" y="40" text-anchor="middle" font-family="system-ui" font-size="20" fill="#315B46" font-weight="bold">From Inquiry to Delivery</text>
+    <g font-family="system-ui" font-size="14" fill="#35251E">
+      <text x="50" y="100">1. Contact Us</text>
+      <text x="50" y="140">2. Confirm Availability</text>
+      <text x="50" y="180">3. Receive Quotation</text>
+      <text x="50" y="220">4. Agree Terms</text>
+      <text x="50" y="260">5. Delivery</text>
+      <g fill="#25D366">
+        <circle cx="30" cy="92" r="6"/>
+        <circle cx="30" cy="132" r="6"/>
+        <circle cx="30" cy="172" r="6"/>
+        <circle cx="30" cy="212" r="6"/>
+        <circle cx="30" cy="252" r="6"/>
+      </g>
+    </g>
+  </g>
+</svg>
