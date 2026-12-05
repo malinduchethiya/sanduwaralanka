@@ -10,8 +10,8 @@ export default function AboutPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-chocolate border-t-transparent mx-auto mb-4"></div>
-          <p className="text-muted">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-green border-t-transparent mx-auto mb-4"></div>
+          <p className="text-slate">Loading...</p>
         </div>
       </div>
     );
@@ -27,17 +27,17 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             <div className="lg:col-span-7 fade-in-up">
               <span className="eyebrow">ABOUT SANDUWARA LANKA</span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cocoa leading-[1.1] mb-6 text-balance">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-navy leading-[1.1] mb-6 text-balance">
                 Connected to Sri Lanka&apos;s<br />coconut-growing communities.
               </h1>
-              <p className="text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
+              <p className="text-lg md:text-xl text-slate leading-relaxed max-w-2xl">
                 Our business focuses on collecting and supplying coconut-based raw materials,
                 helping customers connect directly with the natural resources of Sri Lanka.
               </p>
             </div>
             <div className="lg:col-span-5 relative fade-in-up-delay-1">
-              <div className="aspect-square md:aspect-[4/3] relative overflow-hidden rounded-xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-square md:aspect-[4/3] relative overflow-hidden organic-mask">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/about-hero.svg"
                   alt="Coconut plantation landscape in Sri Lanka with workers collecting husks"
@@ -55,21 +55,21 @@ export default function AboutPage() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7 fade-in-up">
-              <h2 id="intro-heading" className="text-3xl md:text-4xl text-cocoa mb-6">Our Business</h2>
+              <h2 id="intro-heading" className="text-4xl md:text-5xl text-navy mb-6">Our Business</h2>
               <div className="space-y-6 text-lg leading-relaxed">
-                <p className="text-muted">
+                <p className="text-slate">
                   Sanduwara Lanka operates as a direct supplier of coconut-based raw materials,
                   specializing in coconut husks, coconut coir fibre, and coconut husk chips.
                   We work closely with local coconut estates and farming communities in Sri Lanka's
                   coconut-growing regions to collect and supply these natural materials.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   Our approach is straightforward: we focus on reliable sourcing, clear communication,
                   and flexible supply arrangements that work for our customers' business needs.
                   We don't operate as a traditional retail store — we're a B2B supplier working directly
                   with businesses that need dependable access to quality coconut coir materials.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   Whether you're manufacturing coir products, preparing horticultural growing media,
                   or developing erosion control solutions, we aim to be a reliable source for your
                   raw material requirements.
@@ -78,8 +78,8 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-5 fade-in-up-delay-1">
               <div className="space-y-6">
-                <div className="aspect-[4/3] relative overflow-hidden rounded-xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+                <div className="aspect-4-3 relative overflow-hidden organic-mask">
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                   <img
                     src="/images/about-business.svg"
                     alt="Coconut husk collection at a local estate"
@@ -87,8 +87,8 @@ export default function AboutPage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="aspect-[4/3] relative overflow-hidden rounded-xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+                <div className="aspect-4-3 relative overflow-hidden organic-mask">
+                  <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                   <img
                     src="/images/about-facility.svg"
                     alt="Processing facility with coir fibre"
@@ -103,19 +103,19 @@ export default function AboutPage() {
       </section>
 
       {/* The People Behind the Business */}
-      <section className="section bg-cream" aria-labelledby="people-heading">
+      <section className="section bg-sky-light" aria-labelledby="people-heading">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <span className="eyebrow">THE PEOPLE</span>
-            <h2 id="people-heading" className="text-4xl md:text-5xl text-cocoa mb-6 text-balance">
+            <h2 id="people-heading" className="text-5xl md:text-6xl text-navy mb-6 text-balance">
               The people behind<br />the business.
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="fade-in-up text-center">
-              <div className="aspect-square relative overflow-hidden rounded-xl mx-auto max-w-xs mb-6">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-square relative overflow-hidden organic-mask mx-auto max-w-xs mb-6">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/team-collection.svg"
                   alt="Team members collecting coconut husks"
@@ -123,16 +123,16 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <h3 className="text-xl text-cocoa mb-2">Collection Team</h3>
-              <p className="text-muted">
+              <h3 className="text-xl text-navy mb-2">Collection Team</h3>
+              <p className="text-slate">
                 Local workers with generations of experience in coconut cultivation
                 and husk collection from estates across the Kurunegala district.
               </p>
             </div>
 
             <div className="fade-in-up-delay-1 text-center">
-              <div className="aspect-square relative overflow-hidden rounded-xl mx-auto max-w-xs mb-6">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-square relative overflow-hidden organic-mask mx-auto max-w-xs mb-6">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/team-processing.svg"
                   alt="Processing team sorting and grading coir fibre"
@@ -140,16 +140,16 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <h3 className="text-xl text-cocoa mb-2">Processing Team</h3>
-              <p className="text-muted">
+              <h3 className="text-xl text-navy mb-2">Processing Team</h3>
+              <p className="text-slate">
                 Skilled operators managing the mechanical extraction, cleaning,
                 and grading of coir fibre and husk chips to meet specifications.
               </p>
             </div>
 
             <div className="fade-in-up-delay-2 text-center">
-              <div className="aspect-square relative overflow-hidden rounded-xl mx-auto max-w-xs mb-6">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-square relative overflow-hidden organic-mask mx-auto max-w-xs mb-6">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/team-coordination.svg"
                   alt="Coordination team managing orders and logistics"
@@ -157,8 +157,8 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <h3 className="text-xl text-cocoa mb-2">Coordination & Supply</h3>
-              <p className="text-muted">
+              <h3 className="text-xl text-navy mb-2">Coordination &amp; Supply</h3>
+              <p className="text-slate">
                 Dedicated point of contact for customer inquiries, quotations,
                 and delivery arrangements — ensuring clear communication throughout.
               </p>
@@ -172,8 +172,8 @@ export default function AboutPage() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-5 fade-in-up">
-              <div className="aspect-[3/4] relative overflow-hidden rounded-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-3-4 relative overflow-hidden organic-mask-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/sourcing-plantation.svg"
                   alt="Coconut plantation in Sri Lanka with mature palms"
@@ -183,25 +183,25 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="lg:col-span-7 fade-in-up-delay-1">
-              <span className="eyebrow">SOURCING & COLLECTION</span>
-              <h2 id="sourcing-heading" className="text-3xl md:text-4xl text-cocoa mb-6">Coconut sourcing and collection</h2>
+              <span className="eyebrow">SOURCING &amp; COLLECTION</span>
+              <h2 id="sourcing-heading" className="text-4xl md:text-5xl text-navy mb-6">Coconut sourcing and collection</h2>
               <div className="space-y-6 text-lg leading-relaxed">
-                <p className="text-muted">
+                <p className="text-slate">
                   Our coconut husks are collected from mature coconuts in Sri Lanka's established
                   coconut-growing regions, primarily in the Kurunegala District — one of the country's
                   major coconut production areas.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   We work with local coconut estates and smallholder farmers who supply husks
                   as part of the coconut processing chain. This direct relationship allows us to
                   maintain visibility into the source and quality of the materials we supply.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   Collection is seasonal and depends on coconut harvest cycles. The husks are
                   gathered after the coconut water and kernel have been extracted for other uses,
                   making this a true utilization of what would otherwise be agricultural byproduct.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   We sort collected husks at our facility, separating them by quality and intended
                   use — whether for fibre extraction, chip production, or direct supply as whole husks.
                 </p>
@@ -212,50 +212,50 @@ export default function AboutPage() {
       </section>
 
       {/* Commitment to Reliable Communication */}
-      <section className="section bg-sky-soft" aria-labelledby="commitment-heading">
+      <section className="section bg-white" aria-labelledby="commitment-heading">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20 fade-in-up">
             <span className="eyebrow">OUR COMMITMENT</span>
-            <h2 id="commitment-heading" className="text-4xl md:text-5xl text-cocoa mb-6 text-balance">
+            <h2 id="commitment-heading" className="text-5xl md:text-6xl text-navy mb-6 text-balance">
               Our commitment to<br />reliable communication.
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="fade-in-up text-center p-6">
-              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-white border border-divider rounded-full">
-                <svg className="w-7 h-7 text-coconut-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-sky/50 border border-sky/50 rounded-full">
+                <svg className="w-7 h-7 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h4m4 0h4m-8-4v4m0-12v4m0 12v4" />
                 </svg>
               </div>
-              <h3 className="text-lg md:text-xl text-cocoa mb-2">Direct Contact</h3>
-              <p className="text-muted text-sm md:text-base">
+              <h3 className="text-lg md:text-xl text-navy mb-2">Direct Contact</h3>
+              <p className="text-slate text-sm md:text-base">
                 No automated systems or call centers. When you contact us, you speak directly
                 with our team who understand the products and can address your specific needs.
               </p>
             </div>
 
             <div className="fade-in-up-delay-1 text-center p-6">
-              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-white border border-divider rounded-full">
-                <svg className="w-7 h-7 text-coconut-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-sky/50 border border-sky/50 rounded-full">
+                <svg className="w-7 h-7 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
-              <h3 className="text-lg md:text-xl text-cocoa mb-2">Transparent Information</h3>
-              <p className="text-muted text-sm md:text-base">
+              <h3 className="text-lg md:text-xl text-navy mb-2">Transparent Information</h3>
+              <p className="text-slate text-sm md:text-base">
                 We provide clear information about product availability, specifications, and
                 realistic timelines. If we can't supply something, we'll tell you directly.
               </p>
             </div>
 
             <div className="fade-in-up-delay-2 text-center p-6">
-              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-white border border-divider rounded-full">
-                <svg className="w-7 h-7 text-coconut-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-sky/50 border border-sky/50 rounded-full">
+                <svg className="w-7 h-7 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <h3 className="text-lg md:text-xl text-cocoa mb-2">Follow Through</h3>
-              <p className="text-muted text-sm md:text-base">
+              <h3 className="text-lg md:text-xl text-navy mb-2">Follow Through</h3>
+              <p className="text-slate text-sm md:text-base">
                 From initial inquiry to delivery coordination, we aim to be responsive and
                 keep you informed at each stage of the supply process.
               </p>
@@ -265,43 +265,43 @@ export default function AboutPage() {
       </section>
 
       {/* Approach to Serving Customers */}
-      <section className="section bg-white" aria-labelledby="approach-heading">
+      <section className="section bg-sky-light" aria-labelledby="approach-heading">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7 fade-in-up">
               <span className="eyebrow">CUSTOMER APPROACH</span>
-              <h2 id="approach-heading" className="text-3xl md:text-4xl text-cocoa mb-6">Our approach to serving customers</h2>
+              <h2 id="approach-heading" className="text-4xl md:text-5xl text-navy mb-6">Our approach to serving customers</h2>
               <div className="space-y-6 text-lg leading-relaxed">
-                <p className="text-muted">
+                <p className="text-slate">
                   We understand that every customer has different requirements — different
                   product specifications, different quantities, different delivery needs,
                   and different timelines. Our approach is to listen first, then respond
                   with what we can realistically supply.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   We don't maintain a fixed product catalog with set prices because coconut
                   coir materials vary by season, grade, and availability. Instead, we provide
                   quotations based on your specific requirements and current supply conditions.
                 </p>
-                <p className="text-muted">
+                <p className="text-slate">
                   This means when you contact us, we'll ask about:
                 </p>
-                <ul className="space-y-3 text-muted pl-6 list-disc">
+                <ul className="space-y-3 text-slate pl-6 list-disc">
                   <li>The specific product and grade you need</li>
                   <li>Estimated quantities and frequency</li>
                   <li>Delivery location and any logistics requirements</li>
                   <li>Any specific quality or specification requirements</li>
                   <li>Your timeline for supply</li>
                 </ul>
-                <p className="text-muted">
+                <p className="text-slate">
                   With this information, we can provide accurate availability and pricing,
-              helping you make informed decisions for your business.
+                  helping you make informed decisions for your business.
                 </p>
               </div>
             </div>
             <div className="lg:col-span-5 fade-in-up-delay-1">
-              <div className="aspect-[3/4] relative overflow-hidden rounded-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-green-50 to-cream" aria-hidden="true" />
+              <div className="aspect-3-4 relative overflow-hidden organic-mask-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-sky via-green-soft to-white" aria-hidden="true" />
                 <img
                   src="/images/sourcing-plantation.svg"
                   alt="Business discussion about coconut coir supply"
@@ -318,10 +318,10 @@ export default function AboutPage() {
       <section className="section bg-white border-t border-divider" aria-labelledby="about-cta-heading">
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-2xl mx-auto fade-in-up">
-            <h2 id="about-cta-heading" className="text-3xl md:text-4xl text-cocoa mb-4">
+            <h2 id="about-cta-heading" className="text-4xl md:text-5xl text-navy mb-4">
               Ready to discuss your requirements?
             </h2>
-            <p className="text-muted mb-8">
+            <p className="text-slate mb-8">
               Contact us directly to learn more about current availability and how we can support your business.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -329,7 +329,7 @@ export default function AboutPage() {
                 Contact Us
               </a>
               <a
-                href={`https://wa.me/${business.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello, I am interested in your coconut-based products. I would like to inquire about availability, pricing, and supply quantities.")}`}
+                href={`${whatsappUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp btn-lg focus-visible"
